@@ -80,6 +80,7 @@ Available marks in [`brand-assets/`](brand-assets):
 - `greatness-pixel-wordmark-ink.svg` — light-background primary mark
 - `greatness-pixel-wordmark-paper.svg` — dark-background reverse mark
 - `greatness-pixel-monogram.svg` — social/avatar mark
+- `greatness-pixel-logo-suite.svg` — presentation board showing the system together
 
 ### Logo rules
 
@@ -103,6 +104,14 @@ The kit includes a print-ready visual concept for a business card in [`brand-ass
 **Front:** Ink field and reverse wordmark — tactile, confident, memorable.
 
 **Back:** Warm paper field with a concise contact layout. Update the placeholder contact details before printing.
+
+### Social and correspondence assets
+
+- `greatness-pixel-instagram-post-template.svg` — 4:5 grid-post composition
+- `greatness-pixel-instagram-story-template.svg` — 9:16 story composition
+- `greatness-pixel-email-signature.svg` — a design reference for email setup
+
+These use the supplied photography and are ready to open in Figma, Illustrator, Canva, or a browser for visual reference. Replace the project image/copy for each new post while preserving the logo position, margins, and type hierarchy.
 
 ## Usage examples
 
