@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Greatness Pixel monogram mark. Geometry extracted verbatim from the approved primary lockup; no redraw. -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	 width="212" height="136" viewBox="72 72 212 136" xml:space="preserve">
+	<g id="gp-monogram" transform="translate(64 40)">
+		<path id="g-open-ring" fill="#E8E5DF" d="M96,32H64C30,32,8,58,8,100s22,68,56,68h32v-32H68c-18,0-28-14-28-36s10-36,28-36h28V32z
+			"/>
+		<path id="g-crossbar" fill="#E8E5DF" d="M68,100h54v28H68V100z"/>
+		<path id="gp-spine" fill="#E8E5DF" d="M96,32h28v136H96V32z"/>
+		<path id="p-open-bowl" fill-rule="evenodd" clip-rule="evenodd" fill="#E8E5DF" d="M124,32h30c40,0,66,20,66,50s-26,50-66,50h-30
+			V32z M152,60v44h2c21,0,34-8,34-22s-13-22-34-22H152z"/>
+	</g>
+</svg>

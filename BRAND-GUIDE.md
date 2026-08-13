@@ -77,14 +77,56 @@ The identity is deliberately typographic. The wordmark is confident, compact, an
 
 Available marks in [`brand-assets/`](brand-assets):
 
-- `greatness-pixel-wordmark-ink.svg` — light-background primary mark
-- `greatness-pixel-wordmark-paper.svg` — dark-background reverse mark
-- `greatness-pixel-monogram.svg` — social/avatar mark
-- `greatness-pixel-logo-suite.svg` — presentation board showing the system together
+**Approved primary lockup** — the locked mark, 1240 × 270, transparent ground, text outlined:
+
+- [`greatness-pixel-primary-lockup.svg`](brand-assets/greatness-pixel-primary-lockup.svg) — Ink `#11100E`, for warm paper and other light grounds
+- [`greatness-pixel-primary-lockup-reverse.svg`](brand-assets/greatness-pixel-primary-lockup-reverse.svg) — Warm Paper `#E8E5DF`, for Ink fields and dark photography
+
+The two are geometrically identical and differ only in fill colour. Both follow the clear-space rule below.
+
+**Approved monogram mark** — the `GP` monogram alone, 212 × 136, transparent ground:
+
+- [`greatness-pixel-monogram-mark.svg`](brand-assets/greatness-pixel-monogram-mark.svg) — Ink `#11100E`, for warm paper and other light grounds
+- [`greatness-pixel-monogram-mark-reverse.svg`](brand-assets/greatness-pixel-monogram-mark-reverse.svg) — Warm Paper `#E8E5DF`, for Ink fields and dark photography
+
+Both are extracted verbatim from the approved lockup — the four paths and the `translate(64 40)` transform are byte-identical to `gp-monogram` inside it, windowed by `viewBox="72 72 212 136"`. The monogram is never redrawn, re-traced, or re-exported; if the lockup ever changes, re-extract rather than edit.
+
+Use the monogram alone only where the full lockup cannot meet its minimum size — square tiles, avatars, favicons — never as a decorative alternative to the lockup on surfaces that have room for it.
+
+**Earlier marks — superseded.** Every asset below still embeds the pre-approval wordmark (Arial, negative tracking, scarlet square between the two words). None of them match the locked lockup. Migration status:
+
+| Legacy asset | Ground behind logo | Replace with | Status |
+| --- | --- | --- | --- |
+| `greatness-pixel-wordmark-ink.svg` | Warm Paper | primary lockup | **Done** — file now holds the approved primary |
+| `greatness-pixel-wordmark-paper.svg` | Ink | reverse lockup | **Done** — file now holds the approved reverse |
+| `greatness-pixel-monogram.svg` | Scarlet | monogram mark | Ready to rebuild — Scarlet ground still unresolved |
+| `greatness-pixel-logo-suite.svg` | Mixed, 4 panels | primary + reverse + monogram mark | Ready to rebuild — panel 03 Scarlet still unresolved |
+| `greatness-pixel-business-card.svg` | Front Ink / back Paper | reverse (front) + primary (back) | Swap both faces — margins are tight, re-check clear space |
+| `greatness-pixel-email-signature.svg` | Warm Paper | primary lockup + monogram mark | Swap — the Ink `G` tile needs a clear-space ruling first |
+| `greatness-pixel-instagram-post-template.svg` | Ink | reverse lockup | Swap **and reposition** — see minimum size |
+| `greatness-pixel-instagram-story-template.svg` | Warm Paper | primary lockup | Swap **and reposition** — see minimum size |
+
+**Minimum lockup size.** The `PHOTOGRAPHY` descriptor is 8.9% of the canvas height, so the lockup must be placed at **≥ 310 pt wide** for a 6 pt descriptor, and **≥ 413 pt** for a comfortable 8 pt. Below that the descriptor stops being readable. Both Instagram templates currently place their logo at 254–267 pt wide and must grow it — which in turn pushes them past the clear space available above the mark, so the header has to move as well.
+
+**The three square placements.** None can take the lockup — at 4.59:1 it cannot fill a square without breaking clear space, and its descriptor falls below the 6 pt floor at these sizes. All three take the monogram mark instead:
+
+| Placement | Canvas | Clear space needed | Status |
+| --- | --- | --- | --- |
+| `greatness-pixel-monogram.svg` — 1:1 social and avatar mark | 1080 × 1080 | 136 pt → min square **484 × 484**; mark fills 43.8% at 1080 | Unblocked |
+| `greatness-pixel-logo-suite.svg` — panel 04 specimen | panel 810 × 380 at (900, 880) | 260 pt specimen needs 260 pt clear, exceeding the 380 pt panel | Unblocked — panel must grow or specimen shrink |
+| `greatness-pixel-email-signature.svg` — Ink `G` tile | 334 × 334 at (48, 48) | fitted mark leaves only 61 pt, short of the 136 pt rule | **Open** — needs a ruling |
+
+For the avatar, note that circle-cropping removes roughly 29% of the square's corners, so the safe zone is tighter than the clear-space figure alone suggests.
+
+The open question on the `G` tile: either the tile grows to 484 × 484, or the clear-space rule is formally relaxed for contained tiles where a field edge — not open layout — supplies the separation. Until that is decided, leave the tile as it is.
+
+**Scarlet grounds are unresolved.** On `#D73A24`, the primary reads 4.09:1 and the reverse 3.70:1 — both under 4.5:1. Prefer the primary if a Scarlet field is kept, and treat the descriptor as text when judging legibility.
 
 ### Logo rules
 
-- Keep clear space equal to the height of the `G` around all sides.
+- **Clear space.** Reserve a margin on all four sides equal to the height of the monogram's `G` — the `g-open-ring` path in the approved lockup. That G is **136 pt** tall on the native 1240 × 270 artboard, which is also the full height of the artwork, so the rule simplifies to: **clear space on every side equals the height of the lockup itself.** It scales with the mark — at any rendered lockup height *h*, reserve *h* of empty space on all sides.
+- **The SVG does not include clear space.** Inside `brand-assets/greatness-pixel-primary-lockup.svg` the artwork sits on margins of L 72 / T 72 / R 99.2 / B 62 pt — asymmetric, and well short of the required 136 pt. Treat the file as artwork only: add clear space in the surrounding layout, and never rely on the artboard padding to supply it.
+- **Approved marks ship as artwork only.** Every approved file is cropped to the artwork with no built-in padding — the monogram mark's canvas is exactly its 212 × 136 bounds. Clear space is always supplied by the surrounding layout, never by the file. A file is therefore not a composition: an avatar, tile, or social export is a separate asset built on top of a mark.
 - Use Ink on warm paper and Paper on dark photography.
 - Use the Scarlet underscore only as an accent; do not recolour the whole mark scarlet.
 - Never stretch, add drop shadows, or place a busy photo directly behind the ink logo without a paper field.
