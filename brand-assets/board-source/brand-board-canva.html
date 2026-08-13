@@ -132,8 +132,9 @@
 
   .note{
     font-size:16px; line-height:1.6; opacity:.8; margin-top:26px;
-    border-left:3px solid var(--scarlet); padding-left:18px; max-width:560px;
+    max-width:560px; display:flex; gap:18px; align-items:stretch;
   }
+  .note .bar{ flex:0 0 3px; background:var(--scarlet); }
 
   .type-spec{ margin-bottom:40px; }
   .type-spec .ts-label{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; opacity:.55; }
@@ -144,12 +145,13 @@
 
   /* =================== PAGE 4 — VOICE / PHOTOGRAPHY =================== */
   .photo-strip{ display:grid; grid-template-columns:repeat(4,1fr); height:340px; gap:0; }
-  .photo-strip div{ background-size:cover; background-position:center 22%; }
+  .photo-strip div{ overflow:hidden; }
+  .photo-strip img{ width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
 
   .voice-wrap{ padding:76px 120px 0; }
   .voice-grid{ display:grid; grid-template-columns:1.15fr 1fr; gap:88px; margin-top:44px; }
-  .say-list li{ list-style:none; font-family:var(--display); font-size:40px; line-height:1.35; }
-  .say-list li + li{ margin-top:10px; }
+  .say-list p{ font-family:var(--display); font-size:40px; line-height:1.35; }
+  .say-list p + p{ margin-top:10px; }
   .msg-row{ display:flex; justify-content:space-between; gap:28px; padding:15px 0; border-bottom:1px solid rgba(232,229,223,.16); }
   .msg-row .m{ font-family:var(--mono); font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; opacity:.55; padding-top:5px; white-space:nowrap; }
   .msg-row .t{ font-family:var(--body); font-size:19px; text-align:right; }
@@ -650,7 +652,7 @@
         <div class="sw-meta"><div class="r">Primary dark</div><div class="n">Ink</div><div class="h">#11100E</div></div>
       </div>
       <div class="sw-row">
-        <div class="sw" style="background:#E8E5DF; box-shadow:inset 0 0 0 1px rgba(17,16,14,.16)"></div>
+        <div class="sw" style="background:#E8E5DF; border:1px solid rgba(17,16,14,.28)"></div>
         <div class="sw-meta"><div class="r">Primary light</div><div class="n">Warm Paper</div><div class="h">#E8E5DF</div></div>
       </div>
       <div class="sw-row">
@@ -666,7 +668,7 @@
         <div class="sw-meta"><div class="r">Supporting dark</div><div class="n">Studio Umber</div><div class="h">#6A2D10</div></div>
       </div>
 
-      <div class="note">Use scarlet sparingly: calls to action, energetic emphasis, and small brand moments. Let ink and warm paper do most of the work.</div>
+      <div class="note"><span class="bar"></span><span>Use scarlet sparingly: calls to action, energetic emphasis, and small brand moments. Let ink and warm paper do most of the work.</span></div>
     </div>
 
     <div class="right">
@@ -694,7 +696,7 @@
         <div class="ts-mono">Lagos &nbsp;/&nbsp; Portrait &nbsp;/&nbsp; 2026</div>
       </div>
 
-      <div class="note" style="margin-top:44px">Fallbacks: Georgia serif for display, Arial for body, monospace for metadata.</div>
+      <div class="note" style="margin-top:44px"><span class="bar"></span><span>Fallbacks: Georgia serif for display, Arial for body, monospace for metadata.</span></div>
     </div>
   </div>
   <div class="page-tag">Greatness Pixel</div>
@@ -713,12 +715,12 @@
     <div class="voice-grid">
       <div>
         <div class="label dim">Say</div>
-        <ul class="say-list" style="margin-top:22px">
-          <li>&ldquo;A frame with feeling.&rdquo;</li>
-          <li>&ldquo;Bring your story.&rdquo;</li>
-          <li>&ldquo;Made to remain.&rdquo;</li>
-          <li>&ldquo;Portraits with a pulse.&rdquo;</li>
-        </ul>
+        <div class="say-list" style="margin-top:22px">
+          <p>&ldquo;A frame with feeling.&rdquo;</p>
+          <p>&ldquo;Bring your story.&rdquo;</p>
+          <p>&ldquo;Made to remain.&rdquo;</p>
+          <p>&ldquo;Portraits with a pulse.&rdquo;</p>
+        </div>
         <p style="font-size:17px; line-height:1.62; opacity:.62; margin-top:30px; max-width:560px;">
           Tone: evocative, direct, observant, and never generic. Short sentences with emotional weight. Describe what a photograph preserves, not just what it depicts. Avoid &ldquo;capturing memories&rdquo; as a default claim, excessive superlatives, and generic event-photography jargon.
         </p>
@@ -738,10 +740,10 @@
   </div>
 
   <div class="photo-strip" style="position:absolute; bottom:0; left:0; right:0;">
-    <div style="background-image:url('https://raw.githubusercontent.com/pelumidev1/Greatness-Pixel-Website/main/white-portrait.jpg')"></div>
-    <div style="background-image:url('https://raw.githubusercontent.com/pelumidev1/Greatness-Pixel-Website/main/teal-gown.jpg')"></div>
-    <div style="background-image:url('https://raw.githubusercontent.com/pelumidev1/Greatness-Pixel-Website/main/red-heritage.jpg')"></div>
-    <div style="background-image:url('https://raw.githubusercontent.com/pelumidev1/Greatness-Pixel-Website/main/lime-editorial.jpg')"></div>
+    <div><img src="https://raw.githubusercontent.com/pelumidev1/Greatness-Pixel-Website/main/white-portrait.jpg" alt="Greatness Pixel photography"></div>
+    <div><img src="https://raw.githubusercontent.com/pelumidev1/Greatness-Pixel-Website/main/teal-gown.jpg" alt="Greatness Pixel photography"></div>
+    <div><img src="https://raw.githubusercontent.com/pelumidev1/Greatness-Pixel-Website/main/red-heritage.jpg" alt="Greatness Pixel photography"></div>
+    <div><img src="https://raw.githubusercontent.com/pelumidev1/Greatness-Pixel-Website/main/lime-editorial.jpg" alt="Greatness Pixel photography"></div>
   </div>
 </section>
 
