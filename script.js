@@ -31,6 +31,21 @@ if (window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-
   });
 }
 
+// Copyright years, so they never go stale. The markup carries a fallback for no-JS.
+const thisYear = String(new Date().getFullYear());
+document.querySelectorAll('[data-year]').forEach((slot) => { slot.textContent = thisYear; });
+
+// The header blends with difference, which turns cyan over the scarlet panel. Watch a thin
+// band at the top of the viewport and drop the blend while that panel occupies it.
+const header = document.querySelector('.site-header');
+const redPanel = document.querySelector('.section-red');
+if (header && redPanel) {
+  new IntersectionObserver(
+    ([entry]) => header.classList.toggle('over-red', entry.isIntersecting),
+    { rootMargin: '0px 0px -90% 0px', threshold: 0 }   // band must be taller than the header
+  ).observe(redPanel);
+}
+
 const hero = document.querySelector('.hero');
 if (hero) {
   let started = false;
