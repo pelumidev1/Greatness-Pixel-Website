@@ -50,6 +50,86 @@ const reveal = new IntersectionObserver((entries) => {
 }, { threshold: .15 });
 document.querySelectorAll('.image-reveal').forEach((element) => reveal.observe(element));
 
+// Hovering a service trails a frame of that work across the cursor. Pointer-only:
+// touch fires synthetic hovers on tap, which would flash the image and leave it stuck.
+const serviceList = document.querySelector('.service-list');
+if (serviceList && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const links = [...serviceList.querySelectorAll('a[data-frame]')];
+  const gentle = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const follower = document.createElement('div');
+  follower.className = 'frame-follow';
+  follower.setAttribute('aria-hidden', 'true');
+  follower.innerHTML = links.map((link) => `<img src="${link.dataset.frame}" alt="">`).join('');
+  document.body.appendChild(follower);
+  const frames = [...follower.querySelectorAll('img')];
+
+  let targetX = 0, targetY = 0, x = 0, y = 0, ticking = null, placed = false;
+
+  const loop = () => {
+    const nextX = x + (targetX - x) * 0.14;
+    const velocity = nextX - x;
+    x = nextX;
+    y += (targetY - y) * 0.14;
+    const tilt = Math.max(-12, Math.min(12, velocity * 0.6));
+    follower.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
+    ticking = requestAnimationFrame(loop);
+  };
+
+  const place = () => {
+    if (gentle) {                      // no trailing, no tilt — just the fade
+      follower.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+      return;
+    }
+    if (!placed) { x = targetX; y = targetY; placed = true; }   // snap, don't fly in
+    if (!ticking) loop();
+  };
+
+  // Keep the frame out of the type. It is held right of the longest service label and
+  // inside the list's own vertical band, so it can never sit on the words or the heading.
+  const limits = () => {
+    const halfW = follower.offsetWidth / 2;
+    const halfH = follower.offsetHeight / 2;
+    // The label sits in a 7fr grid cell, so the element's box spans most of the row.
+    // Range over its text to get where the words actually end.
+    let labelRight = 0;
+    const range = document.createRange();
+    links.forEach((link) => {
+      const label = link.querySelector('span');
+      if (!label) return;
+      range.selectNodeContents(label);
+      labelRight = Math.max(labelRight, range.getBoundingClientRect().right);
+    });
+    const list = serviceList.getBoundingClientRect();
+    const maxX = window.innerWidth - halfW - 20;
+    return {
+      minX: Math.min(labelRight + halfW + 28, maxX),   // never invert on a narrow window
+      maxX,
+      minY: list.top + halfH - 24,
+      maxY: list.bottom - halfH + 24
+    };
+  };
+
+  serviceList.addEventListener('pointermove', (event) => {
+    const edge = limits();
+    targetX = Math.min(Math.max(event.clientX + 120, edge.minX), edge.maxX);
+    targetY = Math.min(Math.max(event.clientY, edge.minY), edge.maxY);
+    place();
+  });
+
+  links.forEach((link, index) => {
+    link.addEventListener('pointerenter', () => {
+      frames.forEach((frame, i) => frame.classList.toggle('is-active', i === index));
+      follower.classList.add('is-on');
+    });
+  });
+
+  serviceList.addEventListener('pointerleave', () => {
+    follower.classList.remove('is-on');
+    placed = false;
+    if (ticking) { cancelAnimationFrame(ticking); ticking = null; }
+  });
+}
+
 // The word "memory." gathers into a sphere of photographs and falls into the work panel.
 // Decorative and scroll-linked, so it is skipped entirely under reduced motion.
 const accent = document.querySelector('.hero h1 .accent');

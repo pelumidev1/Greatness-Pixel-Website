@@ -58,6 +58,11 @@ button { color: inherit; font: inherit; cursor: none; }
 @keyframes memory-cycle { 0%, 11% { opacity: 1; } 18%, 100% { opacity: 0; } }
 @keyframes memory-pan { from { transform: scale(1.22) translateX(4%); } to { transform: scale(1.22) translateX(-4%); } }
 @media (max-width: 720px) { .memory-ball { --ball: 92px; } }
+/* --- Service hover: a frame trails the cursor across the service list --- */
+.frame-follow { position: fixed; z-index: 21; top: 0; left: 0; width: 270px; height: 180px; margin: -90px 0 0 -135px; pointer-events: none; opacity: 0; will-change: transform, opacity; transition: opacity 300ms var(--ease-out); }
+.frame-follow.is-on { opacity: 1; }
+.frame-follow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 320ms var(--ease-out); }
+.frame-follow img.is-active { opacity: 1; }
 .js .reveal { opacity: 0; transform: translateY(20px); }
 .js .reveal.is-in { opacity: 1; transform: none; transition: opacity 520ms var(--ease-out) var(--d, 0ms), transform 520ms var(--ease-out) var(--d, 0ms); }
 .hero-media, .hero-shade { position: absolute; inset: 0; }.hero-media { z-index: -2; }.hero-media img, .contact-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.7) contrast(1.08); }.hero-shade { z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,.03) 75%), linear-gradient(0deg, rgba(0,0,0,.35), transparent 40%); }
