@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Greatness Pixel business-card concept. Original vector artwork; no raster content. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="240" viewBox="0 0 648 240" role="img" aria-labelledby="title desc">
+  <title id="title">Greatness Pixel business card — front and back</title>
+  <desc id="desc">A black front card with a reverse Greatness Pixel lockup, and an off-white contact card with an oversized GP monogram.</desc>
+  <defs>
+    <g id="gp-mark">
+      <path d="M96 32H64C30 32 8 58 8 100s22 68 56 68h32v-32H68c-18 0-28-14-28-36s10-36 28-36h28z"/>
+      <path d="M68 100h54v28H68z"/>
+      <path d="M96 32h28v136H96z"/>
+      <path fill-rule="evenodd" d="M124 32h30c40 0 66 20 66 50s-26 50-66 50h-30V32zm28 28v44h2c21 0 34-8 34-22s-13-22-34-22h-2z"/>
+    </g>
+  </defs>
+
+  <!-- Front — 3.5 x 2 in format at 72 pt/in, plus visual bleed field. -->
+  <g id="card-front">
+    <rect x="30" y="48" width="252" height="144" rx="7" fill="#11100E"/>
+    <g fill="#E8E5DF" transform="translate(80 67) scale(.44)">
+      <use href="#gp-mark"/>
+    </g>
+    <text x="141" y="112" fill="#E8E5DF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.1" font-weight="600" letter-spacing="2.6">GREATNESS PIXEL</text>
+    <text x="143" y="127" fill="#E8E5DF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="4.6" font-weight="600" letter-spacing="3.4">PHOTOGRAPHY</text>
+    <line x1="50" y1="170" x2="262" y2="170" stroke="#E8E5DF" stroke-opacity=".34" stroke-width=".45"/>
+    <text x="50" y="181" fill="#E8E5DF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="4.4" font-weight="500" letter-spacing="1.65">PORTRAITS  /  FASHION  /  CULTURE</text>
+  </g>
+
+  <!-- Back — direct, spacious contact card inspired by the reference layout. -->
+  <g id="card-back">
+    <rect x="366" y="48" width="252" height="144" rx="7" fill="#E8E5DF"/>
+    <g fill="#11100E" transform="translate(383 113) scale(.65)">
+      <use href="#gp-mark"/>
+    </g>
+    <text x="474" y="79" fill="#11100E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.75">GREATNESS PIXEL</text>
+    <text x="475" y="90" fill="#11100E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="3.8" font-weight="600" letter-spacing="2.65">PHOTOGRAPHY</text>
+    <line x1="475" y1="103" x2="597" y2="103" stroke="#11100E" stroke-opacity=".36" stroke-width=".45"/>
+    <text x="475" y="118" fill="#11100E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="5.7" font-weight="500">Studio enquiries</text>
+    <text x="475" y="130" fill="#11100E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="5.4">hello@greatnesspixel.com</text>
+    <text x="475" y="141" fill="#11100E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="5.4">@greatness_pixel</text>
+    <text x="475" y="152" fill="#11100E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="5.4">greatnesspixel.com</text>
+    <text x="475" y="176" fill="#11100E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="4.3" font-weight="600" letter-spacing="1.55">LAGOS  /  AVAILABLE WORLDWIDE</text>
+  </g>
+
+  <!-- Light presentation labels remain separate from the card artwork. -->
+  <text x="30" y="34" fill="#6A2D10" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="5" font-weight="600" letter-spacing="1.8">FRONT / REVERSE LOCKUP</text>
+  <text x="366" y="34" fill="#6A2D10" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="5" font-weight="600" letter-spacing="1.8">BACK / CONTACT CARD</text>
+</svg>

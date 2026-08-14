@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greatness Pixel - Brand Identity Presentation</title>
+  <style>
+    :root {
+      --ink: #11100E;
+      --paper: #E8E5DF;
+      --scarlet: #D73A24;
+      --paper-deep: #D8D4CD;
+      --umber: #6A2D10;
+      --display: "Instrument Serif", Georgia, serif;
+      --body: "DM Sans", Arial, sans-serif;
+      --mono: "DM Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--ink); }
+    body { color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    @page { size: 1920px 1080px; margin: 0; }
+    .page { position: relative; width: 1920px; height: 1080px; overflow: hidden; page-break-after: always; break-after: page; break-inside: avoid-page; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .ink { background: var(--ink); color: var(--paper); }
+    .paper { background: var(--paper); color: var(--ink); }
+    .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .075; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .label { font: 500 14px/1.25 var(--mono); letter-spacing: .22em; text-transform: uppercase; }
+    .kicker { font: 500 12px/1.25 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+    .page-id { position: absolute; right: 72px; bottom: 56px; font: 500 13px var(--mono); letter-spacing: .2em; opacity: .55; }
+    .page-name { position: absolute; left: 72px; bottom: 56px; font: 500 13px var(--mono); letter-spacing: .2em; text-transform: uppercase; opacity: .55; }
+    .rule { height: 1px; width: 100%; background: currentColor; opacity: .22; }
+    .accent { width: 76px; height: 4px; background: var(--scarlet); }
+    .display { font-family: var(--display); font-weight: 400; letter-spacing: -.045em; }
+    .photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* 01 - cover */
+    .cover-media { position: absolute; inset: 0; }
+    .cover-media img { filter: saturate(.7) contrast(1.06); object-position: center 12%; }
+    .cover-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.76), rgba(0,0,0,.3) 56%, rgba(0,0,0,.64)), linear-gradient(0deg, rgba(0,0,0,.64), transparent 44%); }
+    .cover-top { position: absolute; z-index: 2; inset: 0 92px auto 86px; display: flex; justify-content: space-between; align-items: flex-start; }
+    .cover-clearspace { padding: 0; }
+    .cover-lockup { display: block; width: 416px; height: auto; }
+    .cover-meta { margin-top: 36px; text-align: right; line-height: 1.8; }
+    .cover-copy { position: absolute; z-index: 2; top: 362px; right: 120px; width: 510px; }
+    .cover-copy h1 { margin: 0; font: 400 108px/.9 var(--display); letter-spacing: -.055em; }
+    .cover-copy p { max-width: 575px; margin: 34px 0 0; font-size: 20px; line-height: 1.55; color: rgba(232,229,223,.78); }
+    .cover-copy .accent { margin-top: 46px; }
+
+    /* 02 - mark system */
+    .section { padding: 84px 120px 96px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .section-head h2 { margin: 0; font: 400 66px/.95 var(--display); letter-spacing: -.04em; }
+    .section-head .serial { font: 500 14px var(--mono); letter-spacing: .22em; opacity: .55; }
+    .head-rule { margin: 30px 0 38px; }
+    .mark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+    .mark-card { min-height: 0; display: flex; flex-direction: column; }
+    .mark-stage { flex: 1; min-height: 273px; display: grid; place-items: center; padding: 91px; }
+    .mark-stage.paper-deep { background: var(--paper-deep); }
+    .mark-stage.ink-bg { background: var(--ink); }
+    .mark-stage .wide { width: 416px; max-width: 100%; height: auto; display: block; }
+    .mark-stage .mono { width: 100px; height: auto; display: block; }
+    .mark-copy { display: flex; justify-content: space-between; gap: 22px; padding-top: 17px; }
+    .mark-copy strong { display: block; font-size: 18px; font-weight: 500; }
+    .mark-copy p { width: 55%; margin: 0; font-size: 13px; line-height: 1.42; opacity: .7; text-align: right; }
+    .mark-note { margin-top: 24px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 34px; padding-top: 20px; border-top: 1px solid rgba(17,16,14,.18); }
+    .mark-note h3 { margin: 0 0 10px; color: var(--umber); font: 500 12px var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+    .mark-note p { margin: 0; font-size: 14px; line-height: 1.48; }
+
+    /* 03 - colour and type */
+    .split { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+    .split > section { padding: 84px 86px 92px; }
+    .split > section:first-child { border-right: 1px solid rgba(17,16,14,.15); }
+    .palette { margin-top: 54px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .swatch { min-height: 182px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .swatch .hex { font: 500 14px var(--mono); letter-spacing: .14em; }
+    .swatch .name { margin-top: 7px; font-size: 18px; font-weight: 500; }
+    .swatch.ink-s { background: var(--ink); color: var(--paper); }
+    .swatch.paper-s { background: var(--paper); box-shadow: inset 0 0 0 1px rgba(17,16,14,.17); }
+    .swatch.scarlet-s { background: var(--scarlet); color: var(--ink); }
+    .swatch.deep-s { background: var(--paper-deep); }
+    .swatch.umber-s { background: var(--umber); color: var(--paper); }
+    .accent-note { margin-top: 22px; padding-left: 18px; border-left: 3px solid var(--scarlet); max-width: 610px; font-size: 17px; line-height: 1.5; }
+    .type-sample { margin-top: 34px; }
+    .type-role { color: var(--umber); font: 500 12px var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+    .type-name { margin: 8px 0 0; font-size: 16px; font-weight: 500; }
+    .type-display { margin: 12px 0 0; font: 400 72px/.98 var(--display); letter-spacing: -.045em; }
+    .type-body { margin: 12px 0 0; max-width: 620px; font-size: 21px; line-height: 1.45; }
+    .type-mono { margin: 12px 0 0; font: 500 16px/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+
+    /* 04 - photography */
+    .photo-page { display: block; }
+    .photo-hero { position: absolute; left: 0; top: 0; width: 1152px; height: 1080px; overflow: hidden; }
+    .photo-hero img { object-position: center 15%; filter: saturate(.76) contrast(1.04); }
+    .photo-hero .overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.55), transparent 45%); }
+    .photo-hero .caption { position: absolute; left: 66px; bottom: 66px; color: var(--paper); opacity: .88; }
+    .photo-right { position: absolute; right: 0; top: 0; width: 768px; height: 1080px; padding: 78px 90px 58px; display: flex; flex-direction: column; overflow: hidden; }
+    .photo-right h2 { margin: 46px 0 0; font: 400 76px/.9 var(--display); letter-spacing: -.05em; }
+    .photo-right p { max-width: 490px; margin: 22px 0 0; font-size: 18px; line-height: 1.5; }
+    .photostrip { position: absolute; right: 90px; bottom: 58px; left: 90px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; height: 390px; }
+    .photostrip img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* 05 - voice */
+    .voice { padding: 84px 120px 96px; }
+    .voice-grid { display: grid; grid-template-columns: 1.18fr .82fr; gap: 102px; margin-top: 96px; }
+    .voice-quote { margin: 0; font: 400 94px/.9 var(--display); letter-spacing: -.055em; max-width: 920px; }
+    .voice-quote em { color: var(--scarlet); font-style: normal; }
+    .voice-copy { padding-top: 12px; }
+    .voice-copy p { margin: 0; font-size: 19px; line-height: 1.6; color: rgba(232,229,223,.75); }
+    .voice-list { margin-top: 46px; }
+    .voice-list div { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; border-bottom: 1px solid rgba(232,229,223,.18); }
+    .voice-list span { font: 500 12px var(--mono); letter-spacing: .17em; text-transform: uppercase; opacity: .56; }
+    .voice-list strong { font-size: 18px; font-weight: 500; text-align: right; }
+
+    /* 06 - applications */
+    .application { padding: 84px 120px 96px; }
+    .application-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 36px; margin-top: 44px; }
+    .application-cover { position: relative; height: 698px; overflow: hidden; background: var(--ink); }
+    .application-cover > img { filter: saturate(.62) contrast(1.08); object-position: center 18%; }
+    .application-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.18), rgba(0,0,0,.68)); }
+    .application-lockup { position: absolute; z-index: 1; right: 105px; bottom: 105px; width: 460px; height: auto; }
+    .application-copy { display: flex; flex-direction: column; }
+    .application-copy h3 { margin: 18px 0 0; font: 400 60px/.94 var(--display); letter-spacing: -.04em; }
+    .application-copy > p { margin: 26px 0 0; max-width: 410px; font-size: 17px; line-height: 1.55; }
+    .business-card-study { margin-top: auto; padding-top: 26px; border-top: 1px solid rgba(17,16,14,.18); }
+    .business-card-study > .kicker { margin-bottom: 18px; color: var(--umber); }
+    .business-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .business-card { position: relative; min-height: 194px; padding: 48px; overflow: hidden; }
+    .business-card.ink-card { display: flex; align-items: center; justify-content: center; background: var(--ink); }
+    .business-card.ink-card img { width: 236px; max-width: 100%; height: auto; }
+    .business-card.paper-card { background: var(--paper-deep); }
+    .business-card.paper-card img { display: block; width: 220px; max-width: 100%; height: auto; }
+    .business-card.paper-card .rule { margin: 18px 0 13px; }
+    .business-card-details { color: rgba(17,16,14,.76); font: 500 8px/1.7 var(--mono); letter-spacing: .1em; }
+    .business-card-details span { display: block; }
+
+    /* 07 - closing */
+    .closing-photo { position: absolute; inset: 0; }
+    .closing-photo img { filter: saturate(.7) contrast(1.05); object-position: center 20%; }
+    .closing-shade { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+    .closing-copy { position: absolute; left: 120px; bottom: 134px; max-width: 950px; }
+    .closing-copy h2 { margin: 24px 0 0; font: 400 132px/.88 var(--display); letter-spacing: -.06em; }
+    .closing-copy p { margin: 34px 0 0; font-size: 20px; color: rgba(232,229,223,.8); }
+    .closing-lockup { position: absolute; right: 110px; top: 110px; width: 416px; height: auto; }
+
+    @media screen and (max-width: 900px) {
+      .page { width: 100%; height: auto; min-height: 100svh; page-break-after: auto; }
+      .section, .voice, .application { padding: 44px 28px 78px; }
+      .cover-top { inset: 120px 120px auto; } .cover-lockup { width: min(500px, calc(100vw - 240px)); } .cover-clearspace { padding: 0; margin: 0; } .cover-meta { display: none; }
+      .cover-copy { top: auto; right: 28px; bottom: 74px; left: 28px; width: auto; } .cover-copy h1 { font-size: clamp(70px, 18vw, 118px); }
+      .section-head h2 { font-size: 54px; } .mark-grid, .mark-note, .voice-grid, .application-grid, .split, .photo-page { grid-template-columns: 1fr; }
+      .split > section { padding: 52px 28px; border-right: 0 !important; } .mark-stage { min-height: 250px; padding: 68px; }
+      .photo-hero { position: relative; left: auto; top: auto; width: 100%; height: 72vh; min-height: 72vh; } .photo-right { position: relative; right: auto; top: auto; width: 100%; height: auto; padding: 52px 28px 72px; } .photo-right h2 { font-size: 62px; }
+      .voice-grid { gap: 46px; margin-top: 62px; } .voice-quote { font-size: clamp(58px, 15vw, 86px); }
+      .application-cover { height: 65vh; } .application-lockup { right: 70px; bottom: 70px; width: min(460px, 74vw); }
+      .closing-copy { left: 28px; right: 28px; bottom: 74px; } .closing-copy h2 { font-size: clamp(70px, 18vw, 118px); } .closing-lockup { display: none; }
+      .page-id, .page-name { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page ink grain" aria-label="Greatness Pixel cover">
+      <div class="cover-media"><img class="photo" src="../../greatness-pixel-portrait.jpg" alt="Greatness Pixel photographer portrait"></div>
+      <div class="cover-shade"></div>
+      <div class="cover-top">
+        <div class="cover-clearspace"><img class="cover-lockup" src="../greatness-pixel-primary-lockup-reverse.svg" alt="Greatness Pixel Photography"></div>
+        <div class="cover-meta label">Brand identity presentation<br>Approved system / 2026</div>
+      </div>
+      <div class="cover-copy">
+        <div class="accent"></div>
+        <h1>Make it feel<br>like a memory.</h1>
+      </div>
+      <div class="page-name">Greatness Pixel</div><div class="page-id">01</div>
+    </section>
+
+    <section class="page paper section" aria-label="Approved logo system">
+      <header class="section-head"><h2>Logo system</h2><div class="serial">01 / approved marks</div></header>
+      <div class="rule head-rule"></div>
+      <div class="mark-grid">
+        <article class="mark-card"><div class="mark-stage paper-deep"><img class="wide" src="../greatness-pixel-primary-lockup.svg" alt="Primary Ink lockup"></div><div class="mark-copy"><strong>Primary lockup</strong><p>Use on Warm Paper and other light grounds.</p></div></article>
+        <article class="mark-card"><div class="mark-stage ink-bg"><img class="wide" src="../greatness-pixel-primary-lockup-reverse.svg" alt="Reverse Warm Paper lockup"></div><div class="mark-copy"><strong>Reverse lockup</strong><p>Use on Ink fields and dark photography.</p></div></article>
+        <article class="mark-card"><div class="mark-stage paper-deep"><img class="mono" src="../greatness-pixel-monogram-mark.svg" alt="Ink GP monogram"></div><div class="mark-copy"><strong>Monogram / Ink</strong><p>For square tiles, avatars, and favicons only.</p></div></article>
+        <article class="mark-card"><div class="mark-stage ink-bg"><img class="mono" src="../greatness-pixel-monogram-mark-reverse.svg" alt="Reverse GP monogram"></div><div class="mark-copy"><strong>Monogram / reverse</strong><p>Use on dark square fields only.</p></div></article>
+      </div>
+      <div class="mark-note">
+        <div><h3>Clear space</h3><p>Surround every lockup with empty space equal to the lockup height. The SVG artwork supplies no built-in clear space.</p></div>
+        <div><h3>Minimum size</h3><p>Use the full lockup from 310 pt wide; 413 pt wide is preferred for a comfortable descriptor size.</p></div>
+        <div><h3>Selection</h3><p>Use the monogram only when the full lockup cannot meet its readable minimum. Never redraw or substitute it.</p></div>
+      </div>
+      <div class="page-name">Greatness Pixel</div><div class="page-id">02</div>
+    </section>
+
+    <section class="page paper" aria-label="Colour and typography">
+      <div class="split">
+        <section><header class="section-head"><h2>Colour</h2><div class="serial">02 / system</div></header><div class="rule head-rule"></div>
+          <div class="palette">
+            <div class="swatch ink-s"><span class="hex">#11100E</span><span class="name">Ink</span></div><div class="swatch paper-s"><span class="hex">#E8E5DF</span><span class="name">Warm Paper</span></div>
+            <div class="swatch scarlet-s"><span class="hex">#D73A24</span><span class="name">Greatness Scarlet</span></div><div class="swatch deep-s"><span class="hex">#D8D4CD</span><span class="name">Paper Deep</span></div>
+            <div class="swatch umber-s"><span class="hex">#6A2D10</span><span class="name">Studio Umber</span></div>
+          </div>
+          <p class="accent-note">Greatness Scarlet is an accent only: page markers, calls to action, and small brand moments. Ink and Warm Paper lead the system.</p>
+        </section>
+        <section><header class="section-head"><h2>Typography</h2><div class="serial">03 / roles</div></header><div class="rule head-rule"></div>
+          <div class="type-sample"><div class="type-role">Display</div><p class="type-name">Instrument Serif</p><div class="type-display">Frames with feeling.</div></div>
+          <div class="type-sample"><div class="type-role">UI and body</div><p class="type-name">DM Sans</p><p class="type-body">Clear, contemporary, human. Use for paragraphs, navigation, and direct client information.</p></div>
+          <div class="type-sample"><div class="type-role">Labels and metadata</div><p class="type-name">DM Mono</p><div class="type-mono">LAGOS / WORLDWIDE / 2026</div></div>
+          <p class="accent-note">When the named families are unavailable, use Georgia for display, Arial for body, and monospace for metadata.</p>
+        </section>
+      </div>
+      <div class="page-name">Greatness Pixel</div><div class="page-id">03</div>
+    </section>
+
+    <section class="page paper photo-page" aria-label="Photography and visual language">
+      <div class="photo-hero"><img class="photo" src="../../red-heritage.jpg" alt="Greatness Pixel cultural portrait"><div class="overlay"></div><div class="caption label">Culture / 2024<br>Full-bleed, considered crop</div></div>
+      <div class="photo-right"><div class="kicker">04 / photography and visual language</div><h2>Atmosphere<br>leads.</h2><p>Let the photographs carry the theatre: cinematic light, rich colour, deliberate framing, and a moment worth returning to.</p><p>Use quiet mono labels, fine rules, generous whitespace, and only restrained photographic grain. Avoid heavy boxes, gradients, and stock replacement imagery.</p>
+        <div class="photostrip"><img src="../../white-portrait.jpg" alt="Editorial portrait"><img src="../../teal-gown.jpg" alt="Studio portrait"><img src="../../lime-editorial.jpg" alt="Editorial colour portrait"></div>
+      </div>
+      <div class="page-name">Greatness Pixel</div><div class="page-id">04</div>
+    </section>
+
+    <section class="page ink grain voice" aria-label="Brand voice">
+      <header class="section-head"><h2>Voice</h2><div class="serial">05 / words with weight</div></header><div class="rule head-rule"></div>
+      <div class="voice-grid">
+        <blockquote class="voice-quote">Not just what it looked like.<br>What it <em>felt</em> like.</blockquote>
+        <div class="voice-copy"><p>Evocative. Direct. Observant. Never generic. Use short sentences with emotional weight and describe what a photograph preserves, not only what it depicts.</p>
+          <div class="voice-list"><div><span>Say</span><strong>A frame with feeling.</strong></div><div><span>Say</span><strong>Bring your story.</strong></div><div><span>Say</span><strong>Made to remain.</strong></div><div><span>Avoid</span><strong>Generic event-photography language.</strong></div></div>
+        </div>
+      </div>
+      <div class="page-name">Greatness Pixel</div><div class="page-id">05</div>
+    </section>
+
+    <section class="page paper application" aria-label="Brand applications">
+      <header class="section-head"><h2>In application</h2><div class="serial">06 / controlled expression</div></header><div class="rule head-rule"></div>
+      <div class="application-grid">
+        <div class="application-cover"><img class="photo" src="../../birthday-editorial.jpg" alt="Greatness Pixel editorial photograph"><img class="application-lockup" src="../greatness-pixel-primary-lockup-reverse.svg" alt="Greatness Pixel Photography"></div>
+        <div class="application-copy"><div class="kicker">Client deck cover</div><h3>Let the work<br>hold the room.</h3><p>On dark photography, the approved reverse lockup sits with full clear space and enough scale to retain a readable PHOTOGRAPHY descriptor.</p>
+          <div class="business-card-study"><div class="kicker">Business card / front + back</div><div class="business-cards"><div class="business-card ink-card"><img src="../greatness-pixel-primary-lockup-reverse.svg" alt="Reverse Greatness Pixel lockup on Ink business card"></div><div class="business-card paper-card"><img src="../greatness-pixel-primary-lockup.svg" alt="Primary Greatness Pixel lockup on Warm Paper business card"><div class="rule"></div><div class="business-card-details"><span>Studio enquiries</span><span>hello@greatnesspixel.com</span><span>@greatness_pixel</span></div></div></div></div>
+        </div>
+      </div>
+      <div class="page-name">Greatness Pixel</div><div class="page-id">06</div>
+    </section>
+
+    <section class="page ink grain" aria-label="Closing slide">
+      <div class="closing-photo"><img class="photo" src="../../ariens-baby.jpg" alt="Greatness Pixel portrait photography"></div><div class="closing-shade"></div>
+      <img class="closing-lockup" src="../greatness-pixel-primary-lockup-reverse.svg" alt="Greatness Pixel Photography">
+      <div class="closing-copy"><div class="accent"></div><h2>Make something<br>lasting.</h2><p>Cinematic portraits, fashion and culture. Lagos / worldwide.</p></div>
+      <div class="page-name">Greatness Pixel</div><div class="page-id">07</div>
+    </section>
+  </main>
+</body>
+</html>
