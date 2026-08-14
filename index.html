@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
+    <!-- Gates the hero entrance: without JS the copy is simply visible, never hidden. -->
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -41,11 +43,15 @@
         </div>
         <div class="hero-shade"></div>
         <div class="hero-copy">
-          <p class="eyebrow hero-kicker">Portraits · Fashion · Culture</p>
-          <h1><em>Make it</em><br />feel like a<br /><span>memory.</span></h1>
+          <p class="eyebrow hero-kicker hero-intro">Portraits · Fashion · Culture</p>
+          <h1>
+            <span class="line hero-intro"><em>Make it</em></span>
+            <span class="line hero-intro">feel like a</span>
+            <span class="line hero-intro"><span class="accent">memory.</span></span>
+          </h1>
         </div>
-        <div class="hero-meta"><span>Scroll to explore</span><span>(01 — 05)</span></div>
-        <a class="hero-cta magnetic" href="#work"><span>View selected work</span><b>↓</b></a>
+        <div class="hero-meta hero-intro"><span>Scroll to explore</span><span>(01 — 05)</span></div>
+        <a class="hero-cta magnetic hero-intro" href="#work"><span>View selected work</span><b>↓</b></a>
       </section>
 
       <section id="about" class="manifesto section-cream">
@@ -67,38 +73,59 @@
           <p class="work-intro">A study in atmosphere, energy and the beautiful in-between.</p>
         </div>
 
-        <div class="project-grid">
-          <article class="project project-large image-reveal" data-title="Ariens Baby — Golden Hour" data-image="ariens-baby.jpg">
-            <button class="project-image" type="button" aria-label="Open Naya project">
-              <img src="ariens-baby.jpg" alt="Woman holding flowers in a warm studio scene" />
-              <span class="project-plus">+</span>
-            </button>
-            <div class="project-caption"><h3>Ariens Baby — Golden Hour</h3><p>Portraiture / 2025</p></div>
-          </article>
+        <div class="reel" aria-label="Selected work, rotating gallery. Pauses on hover or focus.">
+          <div class="reel-stage">
+            <div class="reel-ring">
+              <article class="project" style="--i:0" data-title="Ariens Baby — Golden Hour" data-image="ariens-baby.jpg">
+                <button class="project-image" type="button" aria-label="Open Ariens Baby — Golden Hour">
+                  <img src="gallery/ariens-baby.jpg" alt="Woman holding flowers in a warm studio scene" width="640" height="800" decoding="async" />
+                  <span class="project-plus">+</span>
+                </button>
+                <div class="project-caption"><h3>Ariens Baby — Golden Hour</h3><p>Portraiture / 2025</p></div>
+              </article>
 
-          <article class="project project-tall image-reveal" data-title="The Red Ceremony" data-image="red-heritage.jpg">
-            <button class="project-image" type="button" aria-label="Open After the Rain project">
-              <img src="red-heritage.jpg" alt="Woman in cultural fashion against a rich red backdrop" />
-              <span class="project-plus">+</span>
-            </button>
-            <div class="project-caption"><h3>The Red Ceremony</h3><p>Culture / 2024</p></div>
-          </article>
+              <article class="project" style="--i:1" data-title="The Red Ceremony" data-image="red-heritage.jpg">
+                <button class="project-image" type="button" aria-label="Open The Red Ceremony">
+                  <img src="gallery/red-heritage.jpg" alt="Woman in cultural fashion against a rich red backdrop" width="640" height="800" decoding="async" />
+                  <span class="project-plus">+</span>
+                </button>
+                <div class="project-caption"><h3>The Red Ceremony</h3><p>Culture / 2024</p></div>
+              </article>
 
-          <article class="project project-wide image-reveal" data-title="A Portrait in White" data-image="white-portrait.jpg">
-            <button class="project-image" type="button" aria-label="Open The New Ceremony project">
-              <img src="white-portrait.jpg" alt="Editorial portrait of a woman in white by tropical foliage" />
-              <span class="project-plus">+</span>
-            </button>
-            <div class="project-caption"><h3>A Portrait in White</h3><p>Editorial / 2024</p></div>
-          </article>
+              <article class="project" style="--i:2" data-title="A Portrait in White" data-image="white-portrait.jpg">
+                <button class="project-image" type="button" aria-label="Open A Portrait in White">
+                  <img src="gallery/white-portrait.jpg" alt="Editorial portrait of a woman in white by tropical foliage" width="640" height="800" decoding="async" />
+                  <span class="project-plus">+</span>
+                </button>
+                <div class="project-caption"><h3>A Portrait in White</h3><p>Editorial / 2024</p></div>
+              </article>
 
-          <article class="project project-small image-reveal" data-title="Emerald Poise" data-image="teal-gown.jpg">
-            <button class="project-image" type="button" aria-label="Open Abená in Transit project">
-              <img src="teal-gown.jpg" alt="Woman in an emerald gown in a warm studio" />
-              <span class="project-plus">+</span>
-            </button>
-            <div class="project-caption"><h3>Emerald Poise</h3><p>Portraiture / 2023</p></div>
-          </article>
+              <article class="project" style="--i:3" data-title="Emerald Poise" data-image="teal-gown.jpg">
+                <button class="project-image" type="button" aria-label="Open Emerald Poise">
+                  <img src="gallery/teal-gown.jpg" alt="Woman in an emerald gown in a warm studio" width="640" height="800" decoding="async" />
+                  <span class="project-plus">+</span>
+                </button>
+                <div class="project-caption"><h3>Emerald Poise</h3><p>Portraiture / 2023</p></div>
+              </article>
+
+              <article class="project" style="--i:4" data-title="Birthday Editorial" data-image="birthday-editorial.jpg">
+                <button class="project-image" type="button" aria-label="Open Birthday Editorial">
+                  <img src="gallery/birthday-editorial.jpg" alt="Editorial birthday portrait in warm studio light" width="640" height="800" decoding="async" />
+                  <span class="project-plus">+</span>
+                </button>
+                <div class="project-caption"><h3>Birthday Editorial</h3><p>Editorial / 2025</p></div>
+              </article>
+
+              <article class="project" style="--i:5" data-title="In Lime" data-image="lime-editorial.jpg">
+                <button class="project-image" type="button" aria-label="Open In Lime">
+                  <img src="gallery/lime-editorial.jpg" alt="Editorial portrait in lime and yellow against a warm studio backdrop" width="640" height="800" decoding="async" />
+                  <span class="project-plus">+</span>
+                </button>
+                <div class="project-caption"><h3>In Lime</h3><p>Fashion / 2025</p></div>
+              </article>
+            </div>
+          </div>
+          <p class="reel-hint">Hover to pause · Select a frame to enlarge</p>
         </div>
       </section>
 
