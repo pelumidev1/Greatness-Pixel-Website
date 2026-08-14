@@ -186,11 +186,13 @@ if (accent && workPanel && !window.matchMedia('(prefers-reduced-motion: reduce)'
     // is what carries the slower gather.
     const letterEnd = vh * 0.32;
     const gatherEnd = vh * 0.85;
-    const openEnd = workTop + vh * 0.4;
+    // The ball bursts and clears while the work panel is still rising, so it is fully
+    // gone the moment that panel tops out — it must not hover over the rotating gallery.
+    const openStart = workTop - vh * 0.3;
     const letterPhase = clamp(y / letterEnd);
     const gather = clamp(y / gatherEnd);
     const fall = clamp((y - gatherEnd) / Math.max(1, workTop - gatherEnd));
-    const open = clamp((y - workTop) / Math.max(1, openEnd - workTop));
+    const open = clamp((y - openStart) / Math.max(1, workTop - openStart));
 
     letters.forEach((letter, i) => {
       const t = clamp(letterPhase * 1.18 - i * 0.035);
